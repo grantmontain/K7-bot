@@ -20,7 +20,7 @@ module.exports = {
     
         // Bot Behavior
         selfMode: false, // Private mode - only owner can use commands
-        autoRead: false,
+        autoRead: true,
         autoTyping: false,
         autoBio: false,
         autoSticker: false,
