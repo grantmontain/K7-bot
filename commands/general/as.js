@@ -162,7 +162,7 @@ module.exports = {
       return extra.reply(`❌ Arquivo grande demais (máx. ${MAX_VISUAL_BYTES / 1024 / 1024}MB).`);
     }
 
-    const mode = words.some((w) => ['crop', 'cortar', 'corte'].includes(w)) ? 'crop' : 'fit';
+    const mode = words.some((w) => ['crop', 'cortar', 'corte'].includes(w)) ? 'crop' : 'stretch';
     const forceChatSound = words.some((w) => ['padrao', 'padrão', 'default'].includes(w));
 
     await safe(() => extra.react('⏳'));
