@@ -82,8 +82,8 @@ module.exports = {
         (mediaMessage.seconds || 0) > 0;
       
         const baseFfmpegCmd = isAnimated
-        ? `"${ffmpegPath}" -i "${tempInput}" -vf "scale=512:512,fps=15" -c:v libwebp -preset default -loop 0 -vsync 0 -pix_fmt yuva420p -quality 75 -compression_level 6 "${tempOutput}"`
-        : `"${ffmpegPath}" -i "${tempInput}" -vf "scale=512:512,format=rgba" -c:v libwebp -preset default -loop 0 -vsync 0 -pix_fmt yuva420p -quality 75 -compression_level 6 "${tempOutput}"`;
+        ? `"${ffmpegPath}" -i "${tempInput}" -vf "scale=512:512:force_original_aspect_ratio=disable,fps=15,setsar=1" -c:v libwebp -preset default -loop 0 -vsync 0 -pix_fmt yuva420p -quality 75 -compression_level 6 "${tempOutput}"`
+        : `"${ffmpegPath}" -i "${tempInput}" -vf "scale=512:512:force_original_aspect_ratio=disable,setsar=1,format=rgba" -c:v libwebp -preset default -loop 0 -vsync 0 -pix_fmt yuva420p -quality 75 -compression_level 6 "${tempOutput}"`;
       
       const execPromise = (cmd) =>
         new Promise((resolve, reject) => exec(cmd, (err) => (err ? reject(err) : resolve())));
@@ -99,8 +99,8 @@ module.exports = {
         const isLargeFile = fileSizeKB > 5000;
         
         const fallbackCmd = isLargeFile
-        ? `"${ffmpegPath}" -y -i "${tempInput}" -t 9 -vf "scale=512:512,fps=8" -c:v libwebp -preset default -loop 0 -vsync 0 -pix_fmt yuva420p -quality 30 -compression_level 6 -b:v 100k -max_muxing_queue_size 1024 "${tempOutput2}"`
-        : `"${ffmpegPath}" -y -i "${tempInput}" -t 9 -vf "scale=512:512,fps=12" -c:v libwebp -preset default -loop 0 -vsync 0 -pix_fmt yuva420p -quality 45 -compression_level 6 -b:v 150k -max_muxing_queue_size 1024 "${tempOutput2}"`;
+        ? `"${ffmpegPath}" -y -i "${tempInput}" -t 9 -vf "scale=512:512:force_original_aspect_ratio=disable,fps=8,setsar=1" -c:v libwebp -preset default -loop 0 -vsync 0 -pix_fmt yuva420p -quality 30 -compression_level 6 -b:v 100k -max_muxing_queue_size 1024 "${tempOutput2}"`
+        : `"${ffmpegPath}" -y -i "${tempInput}" -t 9 -vf "scale=512:512:force_original_aspect_ratio=disable,fps=12,setsar=1" -c:v libwebp -preset default -loop 0 -vsync 0 -pix_fmt yuva420p -quality 45 -compression_level 6 -b:v 150k -max_muxing_queue_size 1024 "${tempOutput2}"`;
         
         await execPromise(fallbackCmd);
         
