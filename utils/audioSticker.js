@@ -343,12 +343,12 @@ async function downloadMyInstants(pageUrl) {
 }
 
 // ───────────────────────── Imagem/Vídeo -> WebP ─────────────────────────
-/** Filtro de escala: 'fit' (padrão, com bordas transparentes) ou 'crop' (preenche cortando). */
+/** Filtro de escala: 'stretch' (padrão: achata/estica para 512x512) ou 'crop' (preenche cortando). */
 function scaleFilter(mode, { video = false, fps = 15, size = 512 } = {}) {
   const prefix = video ? `fps=${fps},` : '';
   const base = mode === 'crop'
-    ? `${prefix}scale=${size}:${size}:force_original_aspect_ratio=increase,crop=${size}:${size}`
-    : `${prefix}format=rgba,scale=${size}:${size}:force_original_aspect_ratio=decrease,pad=${size}:${size}:(ow-iw)/2:(oh-ih)/2:color=0x00000000`;
+    ? `${prefix}scale=${size}:${size}:force_original_aspect_ratio=increase,crop=${size}:${size},setsar=1`
+    : `${prefix}scale=${size}:${size},setsar=1`;
   return size < 512 ? `${base},scale=512:512:flags=fast_bilinear` : base;
 }
 
@@ -419,7 +419,7 @@ async function withExif(webpBuffer, { pack, author } = {}) {
  * kind: 'image' | 'video' | 'sticker'
  * Retorna { webp, animated, seconds, width, height }
  */
-function buildVisual(kind, buffer, { mode = 'fit', pack, author } = {}) {
+function buildVisual(kind, buffer, { mode = 'stretch', pack, author } = {}) {
   return enqueue(async () => {
     if (kind === 'sticker') {
       const animated = buffer.includes(Buffer.from('ANIM'));
