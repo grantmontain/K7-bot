@@ -66,5 +66,5 @@ const loadCommands = () => {
   return commands;
 };
 
-module.exports = { loadCommands, registerFunCommands, registerEconomyCommands, registerRpgCommands };
+module.exports = { loadCommands, registerRpgCommands };
 
