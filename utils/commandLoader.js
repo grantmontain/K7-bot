@@ -22,15 +22,6 @@ function registerRegistryCommands(commands, modulePath, label, { noOverwrite = f
   }
 }
 
-function registerFunCommands(commands) {
-  // Don't clobber file-based games (coinflip, rps, …)
-  registerRegistryCommands(commands, './funCommands', 'fun', { noOverwrite: true });
-}
-
-function registerEconomyCommands(commands) {
-  registerRegistryCommands(commands, './economyCommands', 'economy', { noOverwrite: true });
-}
-
 function registerRpgCommands(commands) {
   registerRegistryCommands(commands, './rpgCommands', 'rpg', { noOverwrite: true });
 }
@@ -71,8 +62,6 @@ const loadCommands = () => {
     }
   });
   
-  registerFunCommands(commands);
-  registerEconomyCommands(commands);
   registerRpgCommands(commands);
   return commands;
 };
