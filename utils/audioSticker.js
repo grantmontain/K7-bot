@@ -35,8 +35,8 @@ const { getTempDir, deleteTempFile } = require('./tempManager');
 const { proto, prepareWAMessageMedia, generateWAMessageFromContent } = baileys;
 
 // ───────────────────────────── Configuração ─────────────────────────────
-const AUDIO_MAX_SECONDS = 5;            // duração máxima do som
-const VIDEO_MAX_SECONDS = 5;            // duração máxima da figurinha animada
+const AUDIO_MAX_SECONDS = 10;            // duração máxima do som
+const VIDEO_MAX_SECONDS = 10;            // duração máxima da figurinha animada
 const ANIMATED_MAX_BYTES = 490 * 1024;  // limite do WhatsApp p/ animadas ~500 KB
 const STATIC_MAX_BYTES = 100 * 1024;    // limite do WhatsApp p/ estáticas ~100 KB
 const EXTERNAL_AUDIO_MAX_BYTES = 15 * 1024 * 1024;
@@ -366,9 +366,11 @@ async function imageToWebp(inPath, outPath, mode) {
 
 const ANIMATED_PROFILES = [
   { seconds: VIDEO_MAX_SECONDS, fps: 15, quality: 50, size: 512 },
-  { seconds: 4, fps: 12, quality: 35, size: 512 },
-  { seconds: 3, fps: 10, quality: 25, size: 448 },
-  { seconds: 2, fps: 8, quality: 15, size: 384 },
+  { seconds: VIDEO_MAX_SECONDS, fps: 12, quality: 40, size: 512 },
+  { seconds: VIDEO_MAX_SECONDS, fps: 10, quality: 30, size: 448 },
+  { seconds: VIDEO_MAX_SECONDS, fps: 8, quality: 20, size: 384 },
+  { seconds: Math.round(VIDEO_MAX_SECONDS * 0.7), fps: 8, quality: 20, size: 384 },
+  { seconds: Math.round(VIDEO_MAX_SECONDS * 0.5), fps: 8, quality: 15, size: 384 },
 ];
 
 /** Retorna os segundos efetivos da figurinha animada gerada. */
